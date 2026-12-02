@@ -102,7 +102,8 @@ h1, h2, h3, h4, strong, b, th { font-weight: 600; }
 .hero__bg { overflow: hidden; }
 .hero__bg, .hero__bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.hero__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,.25) 0%, rgba(0,0,0,.55) 100%), linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.1) 40%, rgba(0,0,0,.45)); }
+.hero__still { display: none; }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,.12) 0%, rgba(0,0,0,.3) 100%), linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.05) 40%, rgba(0,0,0,.25)); }
 .hero__inner {
   position: relative; z-index: 1; height: 100%;
   max-width: 1120px; margin-inline: auto; padding: 0;
@@ -419,11 +420,13 @@ h1, h2, h3, h4, strong, b, th { font-weight: 600; }
   .section__lead br { display: none; }
 
   /* hero */
-  .hero { height: 118vw; min-height: 440px; max-height: 640px; }
-  .hero__video { object-position: center center; }
+  .hero { height: 133vw; min-height: 480px; max-height: 760px; }
+  .hero__video { display: none; }
+  .hero__bg::after { display: none; }
+  .hero__still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
   .hero__inner { padding: 0 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .hero__title { position: static; font-size: 5vw; letter-spacing: .04em; text-align: center; }
-  .hero__badge { position: absolute; left: 50%; right: auto; top: auto; bottom: -40px; transform: translateX(-50%); width: 220px; max-width: 70%; }
+  .hero__title { position: static; font-size: 5vw; letter-spacing: .04em; text-align: center; text-shadow: none; -webkit-text-stroke: 7px #fff; paint-order: stroke fill; stroke-linejoin: round; filter: drop-shadow(0 2px 5px rgba(0,0,0,.35)); }
+  .hero__badge { position: absolute; left: 50%; right: auto; top: auto; bottom: -40px; transform: translateX(-50%); width: 190px; max-width: 60%; }
   .hero__badge:hover { transform: translateX(-50%) scale(1.04) rotate(-2deg); }
 
   /* header：最上部は動画をヘッダーまで伸ばす（白帯なし）／スクロールで白帯・ロゴ縮小 */
