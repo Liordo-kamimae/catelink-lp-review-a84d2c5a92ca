@@ -129,6 +129,27 @@
     }, { threshold: 0 }).observe(heroVideo);
   }
 
+  /* ---- REPORT背景のパララックス：スクロールに合わせて画像を少しずらす ---- */
+  var parallaxBg = document.querySelector('.report__bg');
+  var parallaxImg = parallaxBg && parallaxBg.querySelector('img');
+  if (parallaxImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var parallaxTick = false;
+    var parallaxUpdate = function () {
+      parallaxTick = false;
+      var r = parallaxBg.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (vh - r.top) / (vh + r.height);          // 0（下から入る）→ 1（上へ出る）
+      parallaxImg.style.transform = 'translate3d(0,' + ((p - 0.5) * 0.3 * r.height).toFixed(1) + 'px,0)';
+    };
+    var parallaxRequest = function () {
+      if (!parallaxTick) { parallaxTick = true; requestAnimationFrame(parallaxUpdate); }
+    };
+    window.addEventListener('scroll', parallaxRequest, { passive: true });
+    window.addEventListener('resize', parallaxRequest);
+    parallaxUpdate();
+  }
+
   /* ---- 動画モーダル ----
      index.html の .modal__video[data-src] に動画URLを入れると再生されます。
      data-type="mp4"（既定） or "iframe"（YouTube/Vimeoの埋め込みURL） */
