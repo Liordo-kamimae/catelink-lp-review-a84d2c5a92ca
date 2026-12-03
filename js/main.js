@@ -100,7 +100,13 @@
     moreBtn.hidden = false;
     setMore(false);
     moreBtn.addEventListener('click', function () {
-      setMore(moreBtn.getAttribute('aria-expanded') !== 'true');
+      var open = moreBtn.getAttribute('aria-expanded') !== 'true';
+      setMore(open);
+      // CLOSE したら店舗一覧の先頭へ戻す
+      if (!open) {
+        var shopsTop = document.getElementById('shops');
+        if (shopsTop) shopsTop.scrollIntoView({ block: 'start' });
+      }
     });
   }
 
